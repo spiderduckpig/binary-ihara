@@ -1,0 +1,109 @@
+--- upstream/Lean4/ValuedFieldTheory/LocalField/DiscreteValuationField/Units.lean
++++ compatible/Lean4/ValuedFieldTheory/LocalField/DiscreteValuationField/Units.lean
+@@ -681,7 +681,7 @@
+     [(U.principalUnitSubgroup m).Normal] :
+     U.principalUnitSubgroupClassInQuotient l n →*
+       U.principalUnitSubgroupClassInQuotient l m :=
+-  ((U.quotient_principalUnitSubgroup_mapOfLe hmn).domRestrict
++  ((U.quotient_principalUnitSubgroup_mapOfLe hmn).restrict
+       (U.principalUnitSubgroupClassInQuotient l n)).codRestrict
+     (U.principalUnitSubgroupClassInQuotient l m)
+     (by
+--- upstream/Lean4/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/PrincipalUnitQuotients.lean
++++ compatible/Lean4/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/PrincipalUnitQuotients.lean
+@@ -174,7 +174,7 @@
+   intro x hx
+   apply hts
+   apply hγt
+-  have hset := Irreducible.maximalIdeal_pow_eq_setOfPred_le_v_coe_pow
++  have hset := Irreducible.maximalIdeal_pow_eq_setOf_le_v_coe_pow
+     (v := ValuativeRel.valuation K) hϖ N
+   have hxset : x ∈ ((𝓂[K] ^ N : Ideal 𝒪[K]) : Set 𝒪[K]) := hx
+   rw [hset] at hxset
+@@ -198,7 +198,7 @@
+     [IsNonarchimedeanLocalField K] (n : Nat) :
+     IsClosed (((𝓂[K] ^ n : Ideal 𝒪[K]) : Set 𝒪[K])) := by
+   rcases IsDiscreteValuationRing.exists_irreducible 𝒪[K] with ⟨ϖ, hϖ⟩
+-  have hset := Irreducible.maximalIdeal_pow_eq_setOfPred_le_v_coe_pow
++  have hset := Irreducible.maximalIdeal_pow_eq_setOf_le_v_coe_pow
+     (v := ValuativeRel.valuation K) hϖ n
+   rw [hset]
+   have hclosed :
+@@ -210,7 +210,7 @@
+         (continuous_subtype_val : Continuous (fun x : 𝒪[K] => (x : K)))
+   convert hclosed using 1
+   ext x
+-  simp only [Set.mem_ofPred_eq]
++  simp only [Set.mem_setOf_eq]
+   rw [← map_pow, Valuation.restrict_le_iff, map_pow]
+ 
+ /-- Each power of the maximal ideal is a zero-neighborhood in the valuation
+@@ -231,7 +231,7 @@
+   · exact (IsValuativeTopology.hasBasis_nhds_zero K).mem_of_mem (i := γ) trivial
+   · intro x hx
+     change x ∈ ((𝓂[K] ^ n : Ideal 𝒪[K]) : Set 𝒪[K])
+-    have hset := Irreducible.maximalIdeal_pow_eq_setOfPred_le_v_coe_pow
++    have hset := Irreducible.maximalIdeal_pow_eq_setOf_le_v_coe_pow
+       (v := ValuativeRel.valuation K) hϖ n
+     rw [hset]
+     have hxv : ValuativeRel.valuation K ((x : 𝒪[K]) : K) <
+--- upstream/Lean4/ValuedFieldTheory/Ramification/GaloisValuation/Ramification.lean
++++ compatible/Lean4/ValuedFieldTheory/Ramification/GaloisValuation/Ramification.lean
+@@ -401,7 +401,7 @@
+ def quotientKernelMapOfLe {l m n : ℕ} (hlm : l ≤ m) (hmn : m ≤ n) :
+     F.quotientKernelOfLe (le_trans hlm hmn) →*
+       F.quotientKernelOfLe hlm :=
+-  ((F.quotientMapOfLe hmn).domRestrict
++  ((F.quotientMapOfLe hmn).restrict
+       (F.quotientKernelOfLe (le_trans hlm hmn))).codRestrict
+     (F.quotientKernelOfLe hlm)
+     (by
+--- upstream/Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Defectless.lean
++++ compatible/Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Defectless.lean
+@@ -51,7 +51,7 @@
+   rw [Ideal.ramificationIdx'_eq_ramificationIdx
+       base.maximalIdeal target.maximalIdeal base.maximalIdeal_ne_bot,
+     Ideal.inertiaDeg'_eq_inertiaDeg base.maximalIdeal target.maximalIdeal,
+-    IsFractionRing.finrank_eq base.valuationSubring K target.valuationSubring L]
++    Algebra.IsAlgebraic.finrank_of_isFractionRing base.valuationSubring K target.valuationSubring L]
+   exact hsum.symm
+ 
+ end ValuationTheory.DiscreteValuationField.ValuedExtension
+--- upstream/Lean4/ValuedFieldTheory/Ramification/HilbertRamification/HerbrandTheorem.lean
++++ compatible/Lean4/ValuedFieldTheory/Ramification/HilbertRamification/HerbrandTheorem.lean
+@@ -289,7 +289,7 @@
+         apply (hmem (j + 1) (sigma : G)).2
+         have hjm : j < m := Finset.mem_range.1 hj
+         have hjle : ((j + 2 : ℕ) : ℕ∞) ≤ ((m + 2 : ℕ) : ℕ∞) :=
+-          ENat.natCast_le_natCast.2 (by omega)
++          ENat.coe_le_coe.2 (by omega)
+         simpa [i, Nat.add_assoc] using hjle.trans hhigh
+     have htrunc : truncateENatAtDVF i (s + 1) = s + 1 := by
+       exact truncateENatAtDVF_eq_right_of_natCast_le
+@@ -504,7 +504,7 @@
+         change ((j + 2 : ℕ) : ℕ∞) ≤ i
+         have hjm : j < m := Finset.mem_range.1 hj
+         have hjm' : ((j + 2 : ℕ) : ℕ∞) ≤ ((m + 2 : ℕ) : ℕ∞) :=
+-          ENat.natCast_le_natCast.2 (by omega)
++          ENat.coe_le_coe.2 (by omega)
+         exact hjm'.trans hhigh
+     have htrunc : truncateENatAtDVF i (s + 1) = s + 1 := by
+       exact truncateENatAtDVF_eq_right_of_natCast_le
+@@ -520,7 +520,7 @@
+     have hk_one : 1 ≤ k := by
+       exact_mod_cast (hi_one.trans_eq hk.symm)
+     have hk_upper : k ≤ m + 1 := by
+-      have : k < m + 2 := ENat.natCast_lt_natCast.1 (hk.symm ▸ hlt)
++      have : k < m + 2 := ENat.coe_lt_coe.1 (hk.symm ▸ hlt)
+       omega
+     have hmem : (tau : H) ∉
+         (D.depthLowerFiltration H).lower (m + 1) := hhigh
+@@ -1032,7 +1032,7 @@
+       change (realRamificationExponent
+           ((fixedFieldSubextensionFiltration F H).herbrandFunction s) : ℕ∞) ≤
+         iM ↔ _
+-      rw [← hcoe, ENat.natCast_le_natCast]
++      rw [← hcoe, ENat.coe_le_coe]
+       rw [realRamificationExponent_le_iff_add_one_le_dvf]
+       rw [havg, hetaSub]
+       have havgMax :=

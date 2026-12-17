@@ -1,0 +1,610 @@
+{
+  "upstream_url": "https://github.com/n-yamaguchi-0729/SawinTotallyRealTowers",
+  "upstream_commit": "3a455e1aa9140dbbe7b7d68f508392a69c86d0f4",
+  "upstream_toolchain": "leanprover/lean4:v4.33.0",
+  "files": {
+    "ValuedFieldTheory.LocalField.DiscreteValuationField.Norm.Basic": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/DiscreteValuationField/Norm/Basic.lean",
+      "upstream_sha256": "f29b4cc88f8cf79547937b8844de85382214732b153f551b1a62394a8044b365",
+      "compatible_sha256": "f29b4cc88f8cf79547937b8844de85382214732b153f551b1a62394a8044b365",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/DiscreteValuationField/Norm/Basic.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.DiscreteValuationField.Norm.Basic",
+      "before_module_system_sha256": "b111b45800c3e2d0f349875cf8f2f0af831549cb60f7cd4867bf863bd2612315",
+      "sha256": "c54c417b062c5b03302aa20260103d004d8dc86305787e811cb78a299dffcbd4"
+    },
+    "ValuedFieldTheory.LocalField.DiscreteValuationField.PrincipalUnits.AutomorphismTransport": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/DiscreteValuationField/PrincipalUnits/AutomorphismTransport.lean",
+      "upstream_sha256": "f2d4a24a186f9a5a5b0bc854ca49abcff60e0bffd9f356ac8a1aebb2b290662f",
+      "compatible_sha256": "f2d4a24a186f9a5a5b0bc854ca49abcff60e0bffd9f356ac8a1aebb2b290662f",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/DiscreteValuationField/PrincipalUnits/AutomorphismTransport.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.DiscreteValuationField.PrincipalUnits.AutomorphismTransport",
+      "before_module_system_sha256": "215f3346be324d9114badd74e6f4e58bb30ed39af3ad1fb7d0872e4d95fc3029",
+      "sha256": "008165f722783475111864e267d09c66d6892246b483c25b143157f7963652ea"
+    },
+    "ValuedFieldTheory.LocalField.DiscreteValuationField.PrincipalUnits.Core": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/DiscreteValuationField/PrincipalUnits/Core.lean",
+      "upstream_sha256": "62a3ff93c6451d27b47da488ca0d7f260ba8ca9b046943a836adeb9048992bd9",
+      "compatible_sha256": "62a3ff93c6451d27b47da488ca0d7f260ba8ca9b046943a836adeb9048992bd9",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/DiscreteValuationField/PrincipalUnits/Core.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.DiscreteValuationField.PrincipalUnits.Core",
+      "before_module_system_sha256": "eb8631d20355860298e6e5de092eca34a0dbb33434f8dde6a6ab4eb1e48fdffc",
+      "sha256": "76f5e8dd8722729e137ccaec692b0ad1a102f0c4e68eea7a7a8201d9f8a6405c"
+    },
+    "ValuedFieldTheory.LocalField.DiscreteValuationField.PrincipalUnits.Filtration": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/DiscreteValuationField/PrincipalUnits/Filtration.lean",
+      "upstream_sha256": "aab8e67fa3a95ba574e0125621f4f5c90a64777202a90d9b1daf6fd87ad52be3",
+      "compatible_sha256": "aab8e67fa3a95ba574e0125621f4f5c90a64777202a90d9b1daf6fd87ad52be3",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/DiscreteValuationField/PrincipalUnits/Filtration.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.DiscreteValuationField.PrincipalUnits.Filtration",
+      "before_module_system_sha256": "77023c48176f61404cb99220ec7f73a6d2b28b64772dbcc6c03b5fffbf5affaa",
+      "sha256": "f3ecdb7ab388572e625816cd07b024291f46659a19efc24c415f8db281ff4794"
+    },
+    "ValuedFieldTheory.LocalField.DiscreteValuationField.PrincipalUnits.ResidueQuotient": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/DiscreteValuationField/PrincipalUnits/ResidueQuotient.lean",
+      "upstream_sha256": "e49e5ad96c67b87e4d7b5b26fb104ef07c8547ab6dbf23c472584f892ae6d3d0",
+      "compatible_sha256": "e49e5ad96c67b87e4d7b5b26fb104ef07c8547ab6dbf23c472584f892ae6d3d0",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/DiscreteValuationField/PrincipalUnits/ResidueQuotient.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.DiscreteValuationField.PrincipalUnits.ResidueQuotient",
+      "before_module_system_sha256": "eca117f14c363f23ea50581a85d007ddd7fee07fdf29f06953ddae0335991660",
+      "sha256": "fbaa1b1d4cc13fa5e591cf1b4cf852a5106a5fe9d505d0adb18f31bab70b3329"
+    },
+    "ValuedFieldTheory.LocalField.DiscreteValuationField.PrincipalUnits.ResidueRoots": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/DiscreteValuationField/PrincipalUnits/ResidueRoots.lean",
+      "upstream_sha256": "13ed32bbbec97266fba25cc5253d0d6a462e697b21b6f810f53a7ffa0e7b499b",
+      "compatible_sha256": "13ed32bbbec97266fba25cc5253d0d6a462e697b21b6f810f53a7ffa0e7b499b",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/DiscreteValuationField/PrincipalUnits/ResidueRoots.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.DiscreteValuationField.PrincipalUnits.ResidueRoots",
+      "before_module_system_sha256": "0b2f987bce1658d15bf8ef30c42bfad3955a68aff616b37042529c6a8967c967",
+      "sha256": "681172144839cef71dd92f02b5187d7bbfc6fcdcaf29adc7145fefc04972c65f"
+    },
+    "ValuedFieldTheory.LocalField.DiscreteValuationField.PrincipalUnits.TeichmullerDecomposition": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/DiscreteValuationField/PrincipalUnits/TeichmullerDecomposition.lean",
+      "upstream_sha256": "8cbd9ff02fffea5755980979f98a2b540b830925262161fd3143b022e7780aeb",
+      "compatible_sha256": "8cbd9ff02fffea5755980979f98a2b540b830925262161fd3143b022e7780aeb",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/DiscreteValuationField/PrincipalUnits/TeichmullerDecomposition.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.DiscreteValuationField.PrincipalUnits.TeichmullerDecomposition",
+      "before_module_system_sha256": "bcf34a720ce41624e338c28d53c71b07c602419483fc06acca38ee595e07dd61",
+      "sha256": "bb8ba6070454890ea42014de7e88b4bb09e933b58d2b78300562d7a357029339"
+    },
+    "ValuedFieldTheory.LocalField.DiscreteValuationField.PrincipalUnits.TeichmullerLift": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/DiscreteValuationField/PrincipalUnits/TeichmullerLift.lean",
+      "upstream_sha256": "3aaeabc44815f55aafcea3af7dab4281b3ec3ed0f02063703f65084d1ef33885",
+      "compatible_sha256": "3aaeabc44815f55aafcea3af7dab4281b3ec3ed0f02063703f65084d1ef33885",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/DiscreteValuationField/PrincipalUnits/TeichmullerLift.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.DiscreteValuationField.PrincipalUnits.TeichmullerLift",
+      "before_module_system_sha256": "ee8a32c658c697ced5fcf50711f169f2cc1902a0e09a049c58224a222d82848c",
+      "sha256": "a4f521c8933c1180ed3bd8289356a979a6691cfa126f7c8b40be8cf130a4386e"
+    },
+    "ValuedFieldTheory.LocalField.DiscreteValuationField.RamificationAddVal": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/DiscreteValuationField/RamificationAddVal.lean",
+      "upstream_sha256": "57202741dcf26db65be482096e30a9990b202ebbde5b286d537fcf2d0e548f44",
+      "compatible_sha256": "57202741dcf26db65be482096e30a9990b202ebbde5b286d537fcf2d0e548f44",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/DiscreteValuationField/RamificationAddVal.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.DiscreteValuationField.RamificationAddVal",
+      "before_module_system_sha256": "d197037892a77d60f5f0c7bdd75450a5474ecebe9494677535a47e4870364928",
+      "sha256": "559ebcacc66c131b9196021ff1b138a0b4f4d1f8d90afdce0edbbaf9552518ef"
+    },
+    "ValuedFieldTheory.LocalField.DiscreteValuationField.RamificationIdeal": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/DiscreteValuationField/RamificationIdeal.lean",
+      "upstream_sha256": "b824147d55c055a3c6b7fa0bb58cdf657b02c732f1a7c3d55f7fffb7f7a7f133",
+      "compatible_sha256": "b824147d55c055a3c6b7fa0bb58cdf657b02c732f1a7c3d55f7fffb7f7a7f133",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/DiscreteValuationField/RamificationIdeal.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.DiscreteValuationField.RamificationIdeal",
+      "before_module_system_sha256": "f78ed429ff1ae533ad8b5c4f80a62bea1c453694bdb89345784e8d1afd369fbc",
+      "sha256": "19a955744ab40eaee7627c84f4def162765fa6f85e99e8920d1bf988a480f470"
+    },
+    "ValuedFieldTheory.LocalField.DiscreteValuationField.RamificationInvariants": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/DiscreteValuationField/RamificationInvariants.lean",
+      "upstream_sha256": "52f6449674f1ab729a15beb5308ff1ee137a6741eab7a7fa1a6ee1e88915f12e",
+      "compatible_sha256": "52f6449674f1ab729a15beb5308ff1ee137a6741eab7a7fa1a6ee1e88915f12e",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/DiscreteValuationField/RamificationInvariants.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.DiscreteValuationField.RamificationInvariants",
+      "before_module_system_sha256": "3a79cc7a0687964632fe265fa59c96bc905b4e926bd13ae7dbdc6927965a895f",
+      "sha256": "d68cbf45dd7ca69e01a2000bdd734e9c8bddd220434854119b1880f92940d23f"
+    },
+    "ValuedFieldTheory.LocalField.DiscreteValuationField.Units": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/DiscreteValuationField/Units.lean",
+      "upstream_sha256": "b05228cad1d3def4803c56a08a07850374e809e506886b546932b0085cb24943",
+      "compatible_sha256": "501e97a5d87e1882f71d7dcdbd9063655be8ddb4dbf32d979a01e56a73b8a724",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/DiscreteValuationField/Units.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.DiscreteValuationField.Units",
+      "before_module_system_sha256": "cee84462e3496daff5d75257c48a9b51d31d764271a2edda02007df583f64876",
+      "sha256": "23662bf4b3c2fe1d131ba17783ce1057f6ece9ae522ba62aee3ca6581d87cb12"
+    },
+    "ValuedFieldTheory.LocalField.GroupTheory.IntegerMultipleSubgroup": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/GroupTheory/IntegerMultipleSubgroup.lean",
+      "upstream_sha256": "1978435d2b47fd19e61f05e88a08e566c0d600f4e8f5fd0b2c4259bce897f4f9",
+      "compatible_sha256": "1978435d2b47fd19e61f05e88a08e566c0d600f4e8f5fd0b2c4259bce897f4f9",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/GroupTheory/IntegerMultipleSubgroup.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.GroupTheory.IntegerMultipleSubgroup",
+      "before_module_system_sha256": "e979cf1e2045df8050345c858154be5d4478a29765d16f6dd814936e7bff4a13",
+      "sha256": "41959fce2837d6d6e0dd68fb66e157e1c30a28108f8d44ec9b8c74bca17da48e"
+    },
+    "ValuedFieldTheory.LocalField.NonarchimedeanLocalField.Basic": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/Basic.lean",
+      "upstream_sha256": "7075054f611f23f99cf1d43c95818527abeb4060ff4aa3c62890f7489c176ef4",
+      "compatible_sha256": "7075054f611f23f99cf1d43c95818527abeb4060ff4aa3c62890f7489c176ef4",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/Basic.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.Basic",
+      "before_module_system_sha256": "88540f5af180156e325e500c3f89394f121060568b513b1237f04b7fb5e4e68c",
+      "sha256": "d0baedc47eeb90e770834fa2b658102f3dd79f67e8d78132841d94383f6afdde"
+    },
+    "ValuedFieldTheory.LocalField.NonarchimedeanLocalField.FiniteExtensionCompleteDVF": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/FiniteExtensionCompleteDVF.lean",
+      "upstream_sha256": "87c198d983632497d90b8ecd6a2420b8e4d1ac214e1d67c91e5684bfca0af6fa",
+      "compatible_sha256": "87c198d983632497d90b8ecd6a2420b8e4d1ac214e1d67c91e5684bfca0af6fa",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/FiniteExtensionCompleteDVF.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.FiniteExtensionCompleteDVF",
+      "before_module_system_sha256": "575749f6568443b975e49726412c248c7ed26025227690e03b346adcf213005a",
+      "sha256": "245ff91ee11e9e041a41303fd2bc798463c52e6a8cfc814123b2eb61ab1ff25d"
+    },
+    "ValuedFieldTheory.LocalField.NonarchimedeanLocalField.FiniteExtensionTopology": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/FiniteExtensionTopology.lean",
+      "upstream_sha256": "27c060f3fdd2a4005186d713ca0ab86e505de974cd7e776792194244af6c6959",
+      "compatible_sha256": "27c060f3fdd2a4005186d713ca0ab86e505de974cd7e776792194244af6c6959",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/FiniteExtensionTopology.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.FiniteExtensionTopology",
+      "before_module_system_sha256": "f1209576ffa8ad0995b44f6325be9b90eed47972e76eb7d8d7e5d4ea7b58f0bc",
+      "sha256": "bd2a306e526b6129c923beb7c350807c6b34bf72c68a5f5fd81efbc6723c6350"
+    },
+    "ValuedFieldTheory.LocalField.NonarchimedeanLocalField.PrincipalUnitQuotients": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/PrincipalUnitQuotients.lean",
+      "upstream_sha256": "4e7b06ad825da3f8b21349488e4f1683a78c454bb04364d791eaa097e184dddf",
+      "compatible_sha256": "d1d829ad4ac73bdd24f1874e1a6bc6fc732b4c67a64167ca64ec8d3272e81053",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/PrincipalUnitQuotients.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.PrincipalUnitQuotients",
+      "before_module_system_sha256": "a8f1a99600321a59b1742faace89411f9454248ad6d25c1a78bf861314f5e31a",
+      "sha256": "3be5f8d5b3cc14b18578a82116b3060688c09febd1fe9486807e4d0576cf54d8"
+    },
+    "ValuedFieldTheory.LocalField.NonarchimedeanLocalField.PrincipalUnits": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/PrincipalUnits.lean",
+      "upstream_sha256": "3dc9e9ab7bb194b54e625e2245a57560c829e82d8b24b6cbaec1cf68ae1a41a0",
+      "compatible_sha256": "3dc9e9ab7bb194b54e625e2245a57560c829e82d8b24b6cbaec1cf68ae1a41a0",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/PrincipalUnits.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.PrincipalUnits",
+      "before_module_system_sha256": "643ed418843274e45a04744a3032e1d21164faf7dbe8e479306ceee87b1648fa",
+      "sha256": "3befb998419b7ad801e6ec56a99d38ec5c140189a6c1b3df5d9d6f2f1bff4d8f"
+    },
+    "ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuedTopology": {
+      "upstream_file": "Lean4/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuedTopology.lean",
+      "upstream_sha256": "1b0ae3940761c5626444e92040f0ef6acbf5e149934dfbb12724a994031b7c1f",
+      "compatible_sha256": "1b0ae3940761c5626444e92040f0ef6acbf5e149934dfbb12724a994031b7c1f",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuedTopology.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuedTopology",
+      "before_module_system_sha256": "5969b936bc2f7f073eac2013adfd44592911b7f32f04c65f2a01a2e9f53551f8",
+      "sha256": "bf19668f58fdee8767be9ffdf7f551751c37c8151ab689cda7434bc6c518cbd3"
+    },
+    "ValuedFieldTheory.Ramification.GaloisValuation.IntermediateFieldRestriction": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/GaloisValuation/IntermediateFieldRestriction.lean",
+      "upstream_sha256": "e51062d21c4dc2ff83ee7fedcf2048832b164fc86209ba0069cb4c2fab5353da",
+      "compatible_sha256": "e51062d21c4dc2ff83ee7fedcf2048832b164fc86209ba0069cb4c2fab5353da",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/GaloisValuation/IntermediateFieldRestriction.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.GaloisValuation.IntermediateFieldRestriction",
+      "before_module_system_sha256": "dbb057e9850c309f252bf2766bad5c64e712e194ae478ac8c2032911e9b6af32",
+      "sha256": "5d8f39dee52c27d1294c21a15535451b37ab6e1755fd49509512059c6480bdfa"
+    },
+    "ValuedFieldTheory.Ramification.GaloisValuation.Ramification": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/GaloisValuation/Ramification.lean",
+      "upstream_sha256": "c38da9ed9df50cde5bcf93bd03699c3b663ad7bdbf8ab630373bff23e046a8fc",
+      "compatible_sha256": "cb8ad76f811d28a4ed43df78c6956350fa74374fb1a35fdd719df7d9aa6e8134",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/GaloisValuation/Ramification.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.GaloisValuation.Ramification",
+      "before_module_system_sha256": "cae5405301d2e2e80086173b2dc32bcb1af58ce9ff553c174810855f0cce042c",
+      "sha256": "c8e48c6e509b4bc8b61b874732adaccd100678d02f43647b3f842c1e0ece45fe"
+    },
+    "ValuedFieldTheory.Ramification.GaloisValuation.RamificationQuotients": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/GaloisValuation/RamificationQuotients.lean",
+      "upstream_sha256": "28d5fafbdd4c643cf1eaba310ae084f01c815bdcc30a824b597280acdfd7aad0",
+      "compatible_sha256": "28d5fafbdd4c643cf1eaba310ae084f01c815bdcc30a824b597280acdfd7aad0",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/GaloisValuation/RamificationQuotients.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.GaloisValuation.RamificationQuotients",
+      "before_module_system_sha256": "d6ecdf52e42ba1787c71b1c70944b197a6e0463eb5488539710f1b5ad6adb828",
+      "sha256": "6600bc4680e8cd43e58dc8362f227a73befb4a70210808a62a32bdeade9e67ba"
+    },
+    "ValuedFieldTheory.Ramification.Herbrand.Average": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/Herbrand/Average.lean",
+      "upstream_sha256": "5bd0fef430baadf88066109ef1003807e8e6e4b9d4c5fee58b253a7c0283bbb2",
+      "compatible_sha256": "5bd0fef430baadf88066109ef1003807e8e6e4b9d4c5fee58b253a7c0283bbb2",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/Herbrand/Average.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.Herbrand.Average",
+      "before_module_system_sha256": "886865e6edbfd40f290df72f79974a8e8af8f7b70400dda620477bb02d22ffd8",
+      "sha256": "c777383b2d7fdcdb67e3d516da2e609ab46c6d054709c9dbe9322c73cdac4f76"
+    },
+    "ValuedFieldTheory.Ramification.Herbrand.FixedField": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/Herbrand/FixedField.lean",
+      "upstream_sha256": "97418eeb82302e78aa48cf96f7f66d667813df09fef56377f5a89f8c977915a8",
+      "compatible_sha256": "97418eeb82302e78aa48cf96f7f66d667813df09fef56377f5a89f8c977915a8",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/Herbrand/FixedField.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.Herbrand.FixedField",
+      "before_module_system_sha256": "c608ee34449ceda2e4e2774c54f46c1dc49d9edf3cc9ed64d4916b1d055e9ad0",
+      "sha256": "c6e682e3d7ba72189e44c6f365caa9eade671714cd0d6267add6d485c5d4aba7"
+    },
+    "ValuedFieldTheory.Ramification.Herbrand.Function": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/Herbrand/Function.lean",
+      "upstream_sha256": "b0ba587d3b25526b2c1b40e04911082497625c8d9455fef31bcddaa52e169a2a",
+      "compatible_sha256": "b0ba587d3b25526b2c1b40e04911082497625c8d9455fef31bcddaa52e169a2a",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/Herbrand/Function.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.Herbrand.Function",
+      "before_module_system_sha256": "25b30b6b98271c03a4a276ed7346edee25ea016d52d9b6bcb7137fdcc6200b5c",
+      "sha256": "a2c5666bbe5e2aa71318eacb8a225f516d24b4d7a5639293b8308a7bb4b3a151"
+    },
+    "ValuedFieldTheory.Ramification.Herbrand.Quotient": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/Herbrand/Quotient.lean",
+      "upstream_sha256": "017035d7cd82d3888a1f9ecd324fcbfbc386e6b1c78456c68b38f4ae8d53abf8",
+      "compatible_sha256": "017035d7cd82d3888a1f9ecd324fcbfbc386e6b1c78456c68b38f4ae8d53abf8",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/Herbrand/Quotient.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.Herbrand.Quotient",
+      "before_module_system_sha256": "31a5be8fe1c1942fbb7ed3b764b4619a2ebd56741364bfafedcdfb461f543e64",
+      "sha256": "cfabb3e5a34022bf6b4d20c831753c08913ee3cf3e2a118e9e1964c8ead88b35"
+    },
+    "ValuedFieldTheory.Ramification.Herbrand.Tower": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/Herbrand/Tower.lean",
+      "upstream_sha256": "48b29593ef6b46ad8e4bce5610d785ac762cc7a211428fcb5abf9382b4da067d",
+      "compatible_sha256": "48b29593ef6b46ad8e4bce5610d785ac762cc7a211428fcb5abf9382b4da067d",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/Herbrand/Tower.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.Herbrand.Tower",
+      "before_module_system_sha256": "c8d71bae8e687314eee617d576d337cdaf9077ed8cd627b9b3d24b6b6a8568a4",
+      "sha256": "6aa4458c01e243eb4a9b47232b20a97922f07840c4807fe83894cb45620c909d"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.FiniteGaloisLevel": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/FiniteGaloisLevel.lean",
+      "upstream_sha256": "bb47de282540955255567f4aabff80f33bf15d8403e8c692df3c90837236f303",
+      "compatible_sha256": "bb47de282540955255567f4aabff80f33bf15d8403e8c692df3c90837236f303",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/FiniteGaloisLevel.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.FiniteGaloisLevel",
+      "before_module_system_sha256": "222bf8e86a84ceced5d2a8f982df97ba6b5fc42c8d035d13fd35997289d9d74a",
+      "sha256": "86b23940b0df341c357ff6c7f2f0500b4bffbb6db3606083fefea3948c9536b3"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.FiniteGaloisLevelIndependence": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/FiniteGaloisLevelIndependence.lean",
+      "upstream_sha256": "c44dab07b43eb087b7ed9007092df79631eed20093781f63128f38402dc78ec4",
+      "compatible_sha256": "c44dab07b43eb087b7ed9007092df79631eed20093781f63128f38402dc78ec4",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/FiniteGaloisLevelIndependence.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.FiniteGaloisLevelIndependence",
+      "before_module_system_sha256": "0a552b728a1925ef7ab6cebae7314c15755ff0bdd80480073093f7cfcb41346f",
+      "sha256": "fb1a043079b62c2064a68c0ff41206e789dfd122028f3d8bfb1f951dad41f777"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.FixedFieldRamification": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/FixedFieldRamification.lean",
+      "upstream_sha256": "682294abba658af5ff2dabc7b63f1624d9ea4ee9c6c572816bc749e8dfdb00c6",
+      "compatible_sha256": "682294abba658af5ff2dabc7b63f1624d9ea4ee9c6c572816bc749e8dfdb00c6",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/FixedFieldRamification.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.FixedFieldRamification",
+      "before_module_system_sha256": "9b62e602c8f412ff385082bca3152d611ef596271c8976884051279f95ad5eff",
+      "sha256": "e2c761506288ba86a47784b70b1b2d818b1f6bede2b3d10c555d51bb8d19dcb9"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.FixedFieldRamificationIndex": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/FixedFieldRamificationIndex.lean",
+      "upstream_sha256": "e13587d8251f4bb3c11046a5979a65199b26eaf09af0268064e80c80dd05510a",
+      "compatible_sha256": "e13587d8251f4bb3c11046a5979a65199b26eaf09af0268064e80c80dd05510a",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/FixedFieldRamificationIndex.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.FixedFieldRamificationIndex",
+      "before_module_system_sha256": "7406a81053e6bf4652c86053bace3558fe991c84c74875162a7fdb2c9d930fd3",
+      "sha256": "032b5ed79ea3d1cdfba598d84e117c4cd0491601a24523829d42581b65823e5b"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.FixedFieldValuationRing": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/FixedFieldValuationRing.lean",
+      "upstream_sha256": "dee2ee7a7ded52b452a11eddc1068facb8876f5494d6cfe43376b445b46734d2",
+      "compatible_sha256": "dee2ee7a7ded52b452a11eddc1068facb8876f5494d6cfe43376b445b46734d2",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/FixedFieldValuationRing.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.FixedFieldValuationRing",
+      "before_module_system_sha256": "fb57739f1afc703eb45947220e8016b4281ec4b52edaa0bc514c183cf70d6878",
+      "sha256": "723bfa4516cc816821e0e868335720abde3c77c12e99a307ed1f5e65dd01f011"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.HerbrandFunction": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/HerbrandFunction.lean",
+      "upstream_sha256": "56e21a4063d758c663f52ed0e717acf594277e0a5d7ca756a8853206e42edf18",
+      "compatible_sha256": "56e21a4063d758c663f52ed0e717acf594277e0a5d7ca756a8853206e42edf18",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/HerbrandFunction.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.HerbrandFunction",
+      "before_module_system_sha256": "69308db6904621b86a1d80345eaba2696224b22c15a1e9d5709eb3be6c7b9f79",
+      "sha256": "ff684c768dd286327b42f07f4faa5b27bb36923db38d7b93dc0d852a66892c0e"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.HerbrandTheorem": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/HerbrandTheorem.lean",
+      "upstream_sha256": "6175798b897ffff729d362c26e2e322553b4b9dff491382c85a379a5cdbdfb54",
+      "compatible_sha256": "4c1b9476b915b079fa3b617a311f509b84ab9f2c5e2846a379b6bf7a195524f8",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/HerbrandTheorem.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.HerbrandTheorem",
+      "before_module_system_sha256": "8588b0717f8a9d02770ed7d9e8a55cdbe158a8a91174e3442b4d3e0f4299fd4e",
+      "sha256": "5db35bc365124290f7e8fef3edb5f51cf3609ee82b60f7bd1daf43ab4f2e2977"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.Monogeneity": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/Monogeneity.lean",
+      "upstream_sha256": "9e79cab520ec7b0efa9cc4e0bfcd428556c567de151190eeeef4c0323045e0a1",
+      "compatible_sha256": "9e79cab520ec7b0efa9cc4e0bfcd428556c567de151190eeeef4c0323045e0a1",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/Monogeneity.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.Monogeneity",
+      "before_module_system_sha256": "82541820f4400a324ed5d8ffe99efd22241a702d91e2aff91924fbdd99c37773",
+      "sha256": "80033030ab17ec5fc6968c88ec75f5691c683485bc5e8cc965f25e7e099440d9"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.OrbitPolynomialIdeal": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/OrbitPolynomialIdeal.lean",
+      "upstream_sha256": "30a671b4d4c8dd48a3be95c921f5e0262c201635900a41793752d7942f18895d",
+      "compatible_sha256": "30a671b4d4c8dd48a3be95c921f5e0262c201635900a41793752d7942f18895d",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/OrbitPolynomialIdeal.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.OrbitPolynomialIdeal",
+      "before_module_system_sha256": "0cb27f6e17c88529e62233764abaa694457c1a16108e99e561e5865857f728d1",
+      "sha256": "2a70fd1ec5aa1d35859d6a0343384f136b31082f5da44aa724d412770ef41c05"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.Polynomial": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/Polynomial.lean",
+      "upstream_sha256": "32fbb95bfbbddcb1629996d7160366ccbd8ece9463d45cf2b1f31225bae4740e",
+      "compatible_sha256": "32fbb95bfbbddcb1629996d7160366ccbd8ece9463d45cf2b1f31225bae4740e",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/Polynomial.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.Polynomial",
+      "before_module_system_sha256": "fba6d05220f5a957abbf72733cd32d561c7ef713886f9055fad5789a0137e4b7",
+      "sha256": "a9348ecf61598c8a72f07a975f75b2aed84a6fd787d8f4e31dbd096e31be088d"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.RamificationDepth": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/RamificationDepth.lean",
+      "upstream_sha256": "9eb7fa5cbe519138774e6dd28bcd95aee262517d138960492725eff17dd3cc92",
+      "compatible_sha256": "9eb7fa5cbe519138774e6dd28bcd95aee262517d138960492725eff17dd3cc92",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/RamificationDepth.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.RamificationDepth",
+      "before_module_system_sha256": "9050ed231e42f97668b9ef58da88158dd81347a0f21579ebfc96c3862f639ff8",
+      "sha256": "566440c18d53045039093ac4f6cc4c51e22d874c382fc596c63745165fedc880"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.RamificationNumber": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/RamificationNumber.lean",
+      "upstream_sha256": "2ce02f9a1082f53c8de8b3abd94152b19d479a85770271f6154d22d48bc91aba",
+      "compatible_sha256": "2ce02f9a1082f53c8de8b3abd94152b19d479a85770271f6154d22d48bc91aba",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/RamificationNumber.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.RamificationNumber",
+      "before_module_system_sha256": "f10930917a651421c222a88e35a0e32d8ff0ce929755b4d901f862f225920c4a",
+      "sha256": "49a26622d70b800c4a48976f809b6f90b658d210efc163d78c7971afed4cf10f"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.RamificationNumberFormula": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/RamificationNumberFormula.lean",
+      "upstream_sha256": "f22158a9c48398eb6f2fc1ea3dc034dd842d66772280ffb05e5450285fe98265",
+      "compatible_sha256": "f22158a9c48398eb6f2fc1ea3dc034dd842d66772280ffb05e5450285fe98265",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/RamificationNumberFormula.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.RamificationNumberFormula",
+      "before_module_system_sha256": "ad1b56cd83d3c5084cea67d022c2eee4b16ce49ce9ae1d71677895f861fece40",
+      "sha256": "abef5f0e8a5672112d4eb6dbc2472e7c5e64cf62610a2524ee17226e017f2063"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.RamificationNumberRestriction": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/RamificationNumberRestriction.lean",
+      "upstream_sha256": "2d69fd6a1d817bc2fb57973115689df966917ec5ca90216145bf714e1c57b60f",
+      "compatible_sha256": "2d69fd6a1d817bc2fb57973115689df966917ec5ca90216145bf714e1c57b60f",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/RamificationNumberRestriction.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.RamificationNumberRestriction",
+      "before_module_system_sha256": "db08210dc505d56a184a3cee329472ba9875c866da4e458b78b3048c1ea8bfa5",
+      "sha256": "d0d50a4477dde7d52ba9e46a28fbbbe5424be02b9484496cd14219a8fcfca2fa"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.RealLowerGroups": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/RealLowerGroups.lean",
+      "upstream_sha256": "26a39776f1e453a2acfe254849ca0ec243d56dc55658b419352db861aafed97f",
+      "compatible_sha256": "26a39776f1e453a2acfe254849ca0ec243d56dc55658b419352db861aafed97f",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/RealLowerGroups.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.RealLowerGroups",
+      "before_module_system_sha256": "79610cf495b2cc055f6239e21daceb45b7ed4f0b8e87667a50a11fae795ae804",
+      "sha256": "ce16e4dfbf1e2b96bda7a4afbe8a22e2916b9e96147ad9c28b1d54e3ee4fa846"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.UniformizerGradedHom": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/UniformizerGradedHom.lean",
+      "upstream_sha256": "77bb02488e8b7fe056a349be1d6042789632ba4e2357a4f610efc25f358c68be",
+      "compatible_sha256": "77bb02488e8b7fe056a349be1d6042789632ba4e2357a4f610efc25f358c68be",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/UniformizerGradedHom.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.UniformizerGradedHom",
+      "before_module_system_sha256": "02736130060724126fb4a968e4307966b3d4a27f248ca9b8e5def0e12a9a7d71",
+      "sha256": "d98d921d7c03e28626fb99afc35a4017a99e3b97c0d77d72c993ed32136d0a54"
+    },
+    "ValuedFieldTheory.Ramification.HilbertRamification.UniqueExtensionIntegralClosure": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/HilbertRamification/UniqueExtensionIntegralClosure.lean",
+      "upstream_sha256": "60cbc5cde51ec7995b30830774c1c9135ce2bd9b8e89c6cc9600a221430f355f",
+      "compatible_sha256": "60cbc5cde51ec7995b30830774c1c9135ce2bd9b8e89c6cc9600a221430f355f",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/HilbertRamification/UniqueExtensionIntegralClosure.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.HilbertRamification.UniqueExtensionIntegralClosure",
+      "before_module_system_sha256": "66e1c98c82e489d4da8fd9ec09b26b9b6bc14a157fa5b8b2c1ed84270ed6a8d0",
+      "sha256": "ba5a3a98b3929e302d408ec7589db550f240842ad3138b224de912c9d9aeac05"
+    },
+    "ValuedFieldTheory.Ramification.LocalField.BaseChange": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/LocalField/BaseChange.lean",
+      "upstream_sha256": "dfbaf7d44c23b5b4270ee3c3319739c7411eed63b06d29560a64faa761d7eb03",
+      "compatible_sha256": "dfbaf7d44c23b5b4270ee3c3319739c7411eed63b06d29560a64faa761d7eb03",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/LocalField/BaseChange.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.LocalField.BaseChange",
+      "before_module_system_sha256": "e5f54dc5b72a44c3d06b0153bb2a16edf7ec3ff60ba7f4d871b485dfd8587832",
+      "sha256": "0aa50579eaf63fd52779d1725fee95433c0baabba51aa32125741a5694b554b0"
+    },
+    "ValuedFieldTheory.Ramification.LocalField.Core": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Ramification/LocalField/Core.lean",
+      "upstream_sha256": "f7e12bd48b0312ecb82861b91ac54c214d39b4c36088b1be4aa1dadb70d217e8",
+      "compatible_sha256": "f7e12bd48b0312ecb82861b91ac54c214d39b4c36088b1be4aa1dadb70d217e8",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Ramification/LocalField/Core.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Ramification.LocalField.Core",
+      "before_module_system_sha256": "ffbb93e9cea04fc174eca33df0d20d4f1c1e57e0291990915a561297ccd9378f",
+      "sha256": "c1a4b38ff98b54058f95daf2f275cb4c4028b4992af1b174ddff6725fd178571"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.AddVal": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/AddVal.lean",
+      "upstream_sha256": "3d4e46020d8220a25ec34ae8cb8e8ceca3e1d3a4eb4dc36bf698882ad0f48eae",
+      "compatible_sha256": "3d4e46020d8220a25ec34ae8cb8e8ceca3e1d3a4eb4dc36bf698882ad0f48eae",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/AddVal.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.AddVal",
+      "before_module_system_sha256": "6968b1e7e0f9cd13ae13482cec0f89ba90c802a9e2f528558e2642a74a493cd7",
+      "sha256": "ac7d2cd8bfd12a6399030e72a03c6a94ad23442ced3ee7fb9087db7fe9eb31db"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.AdicPower": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/AdicPower.lean",
+      "upstream_sha256": "b5100334a5a35cc5351c6c250ba8c844d589adef8047c75c5bdfc51658c7dc19",
+      "compatible_sha256": "b5100334a5a35cc5351c6c250ba8c844d589adef8047c75c5bdfc51658c7dc19",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/AdicPower.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.AdicPower",
+      "before_module_system_sha256": "c62c0c00de51ebf4e549d21ac30e0b9accc8e3f299895c8022856703b3595938",
+      "sha256": "b21d0deb1334b573d84dc1c77ef226cb58d92aa6d652ee187375d478daa113b2"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.Basic": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/Basic.lean",
+      "upstream_sha256": "e2caeabf35ed782db1931293623a9fb0ef1a56edae8a47eacffe71abc7e19604",
+      "compatible_sha256": "e2caeabf35ed782db1931293623a9fb0ef1a56edae8a47eacffe71abc7e19604",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/Basic.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.Basic",
+      "before_module_system_sha256": "3e76205502489fd3baa729177a2af831b427801257796ae6e3eff849bdcf0a3e",
+      "sha256": "dbba56861d37f2b1e2cc71ff02a97efa1cdc0a93129c4555e8ba815265efea51"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.ChevalleyExtension": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/ChevalleyExtension.lean",
+      "upstream_sha256": "a08300408ab673810135a8735821d5730f5f30d61181a2ac5a0edb2e37dc5076",
+      "compatible_sha256": "a08300408ab673810135a8735821d5730f5f30d61181a2ac5a0edb2e37dc5076",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/ChevalleyExtension.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.ChevalleyExtension",
+      "before_module_system_sha256": "a80d21f83d4ff43f37c5ec61ba31f52d2653749358f26ca6f11b8ce129c1b49b",
+      "sha256": "3232ee72aa1c6d6aba455b0a2ed81519f4fde84804e84da5c8e743a47f0801d6"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.Complete": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/Complete.lean",
+      "upstream_sha256": "7ed197996583324312d9b5619f415675f25bbd7c8d15aca8ff9d4af1abc99ef0",
+      "compatible_sha256": "7ed197996583324312d9b5619f415675f25bbd7c8d15aca8ff9d4af1abc99ef0",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/Complete.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.Complete",
+      "before_module_system_sha256": "4d180199c7013eef938d390a25b796b53aca69b4b5ded5a87be1871e07a6ff9c",
+      "sha256": "10494b985cfdc6d68cde6f15725168f47da6712d6f3984215128ce5169bfb517"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.Extensions": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/Extensions.lean",
+      "upstream_sha256": "f32aae4cef35bdbad3bbbafc37224ba3798724fc4542051cb07531b46250a603",
+      "compatible_sha256": "f32aae4cef35bdbad3bbbafc37224ba3798724fc4542051cb07531b46250a603",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/Extensions.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.Extensions",
+      "before_module_system_sha256": "be62af4b544adf2545c2fd29f0ca58c3e7f64b65350686b9ae122dc5b1265ada",
+      "sha256": "aea3449ab1e940798a16c8ff0525d93c54127c209f248b35240f28573a600f24"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.FiniteExtension.Core": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Core.lean",
+      "upstream_sha256": "b92c869d57a5a2508d78a6e6a0e91a0b0ce6ec716e5f02063fcdef2071b239fa",
+      "compatible_sha256": "b92c869d57a5a2508d78a6e6a0e91a0b0ce6ec716e5f02063fcdef2071b239fa",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Core.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.FiniteExtension.Core",
+      "before_module_system_sha256": "b7dd4840cb92f8ad5adf7df1dc4ecb2c31422d9f58d3ad36d3ef75467b347751",
+      "sha256": "a3a874351c0c8e5277285e308a9041e973bf125d0b7664cec37bb439606f4575"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.FiniteExtension.Defectless": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Defectless.lean",
+      "upstream_sha256": "ef5ea9a9db041b49600028c2fec4cda1320426f4928b7b9a3978ddc78aa1e817",
+      "compatible_sha256": "847128ae91bcc4f5bf120f92b77b30f0cd8cbb28e03f9c31c5ec03add3f4f54b",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Defectless.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.FiniteExtension.Defectless",
+      "before_module_system_sha256": "701d573faa0caf8f5cdb489f61420d6c7a763b947bdbbe36991f9175e45b6240",
+      "sha256": "489bdfeb230bfa285e3f448969b9bfb518cb235da95f7711bda2df695c05d664"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.FiniteExtension.Degree": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Degree.lean",
+      "upstream_sha256": "220ed65fe8841479991ce9cad92836599e0e39ade57c92fcb78895178af8e9f1",
+      "compatible_sha256": "220ed65fe8841479991ce9cad92836599e0e39ade57c92fcb78895178af8e9f1",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Degree.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.FiniteExtension.Degree",
+      "before_module_system_sha256": "711805e450589d3c9807d231204a28a8382ad3cd6781278ed85176beac1e1e1c",
+      "sha256": "d554fdeee6457595a5360066b38c55af41af3484f2f35e3d3e9c525e9db562b5"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.FiniteExtension.Uniqueness": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Uniqueness.lean",
+      "upstream_sha256": "4c90b0ac372b43b57ba5249a354839efaa81b92f8a9b7b6e3c96050152fc09c1",
+      "compatible_sha256": "4c90b0ac372b43b57ba5249a354839efaa81b92f8a9b7b6e3c96050152fc09c1",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Uniqueness.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.FiniteExtension.Uniqueness",
+      "before_module_system_sha256": "9adf6372a44affbc60361e5c92ee35d7cf70bb22f3cbbab138ce4e55588e0a78",
+      "sha256": "3ff74193a5bad50cd2e41386d74285d4b553aff3565c6b20653f37a087bc9daf"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.FiniteIntegralClosure": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteIntegralClosure.lean",
+      "upstream_sha256": "49f87faa996fbf153708e57120db3e47eb997bb5fd2552b243678c37a36ef4b9",
+      "compatible_sha256": "49f87faa996fbf153708e57120db3e47eb997bb5fd2552b243678c37a36ef4b9",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteIntegralClosure.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.FiniteIntegralClosure",
+      "before_module_system_sha256": "3e708c625953e6c852f9f9cbf16a276ec849b7e024245beaadf6a8ef483d21f9",
+      "sha256": "1077cd497c5c0bb7de0fb9f420ae7a8445861768cc3707a20fea89d5a76487ad"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.Henselian": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/Henselian.lean",
+      "upstream_sha256": "166d0078697d79d67d41b080224a7dc569205babf9a3513c035fa14bda180eb7",
+      "compatible_sha256": "166d0078697d79d67d41b080224a7dc569205babf9a3513c035fa14bda180eb7",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/Henselian.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.Henselian",
+      "before_module_system_sha256": "1f44b9282b1115de3f00277a071bf03ace311b03015b3cfa290b0da900a871fe",
+      "sha256": "00edd5658adcffdd513d9813e4ff4448aada618fd530505e3e1927cbd3cd457a"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.HenselianFinite": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/HenselianFinite.lean",
+      "upstream_sha256": "eb5733c602acddb5d2dc766adbb8d48bdefc08ab976d7aa3865fbf1b02c4deae",
+      "compatible_sha256": "eb5733c602acddb5d2dc766adbb8d48bdefc08ab976d7aa3865fbf1b02c4deae",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/HenselianFinite.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.HenselianFinite",
+      "before_module_system_sha256": "9ee9a1c08040fb58a53a07b031bc2b7255ba1861a4345d466aaae75ca35dbe58",
+      "sha256": "7e79ee8052df59591961708f062575573561fb88455329de632bab23d272aa01"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.HenselianValuationExtension": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/HenselianValuationExtension.lean",
+      "upstream_sha256": "6fe37f1e41ebf5fbfbe0daa54a70d7ea36417a9ebb071e565aaef695c8634ad8",
+      "compatible_sha256": "6fe37f1e41ebf5fbfbe0daa54a70d7ea36417a9ebb071e565aaef695c8634ad8",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/HenselianValuationExtension.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.HenselianValuationExtension",
+      "before_module_system_sha256": "31a57f955a3f59396549b91815ef422c40c3a071a13d81ab99c433dbdf85bb67",
+      "sha256": "ea4510ac90b95dec4ba0aca3e0cd6f195fba3fbe30bb1b8e9eb700f43b69b840"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.IntegralClosure": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/IntegralClosure.lean",
+      "upstream_sha256": "6a494bef2d519c1a1f48ded9e35ed3be773905efc3b1958a851a49ddf425392e",
+      "compatible_sha256": "6a494bef2d519c1a1f48ded9e35ed3be773905efc3b1958a851a49ddf425392e",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/IntegralClosure.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.IntegralClosure",
+      "before_module_system_sha256": "10e9a969820b3d7941cb64a0f86de7b31f58ccd07030d68129c74e3e3ca3b7ba",
+      "sha256": "9782f07d317247721afaeb049e9983a95b9d18c60cfafe52bd7cfece4d9c0c30"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.ResidueField": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/ResidueField.lean",
+      "upstream_sha256": "6ba28705b9f6eed1bfc3e8f34314029c3608e792eaa2e243d91c72fd009b99f0",
+      "compatible_sha256": "6ba28705b9f6eed1bfc3e8f34314029c3608e792eaa2e243d91c72fd009b99f0",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/ResidueField.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.ResidueField",
+      "before_module_system_sha256": "2d54b25da564e2235189efeccf821c47d9201e5ec97d508d690b354f4357a669",
+      "sha256": "a33061955e23b7fa12038e2b40f7f38830c5c0faf3a41b40842b9146248b5a8f"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.ValuationExtension": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/ValuationExtension.lean",
+      "upstream_sha256": "00f1a2354652f2b9683a1e1134f076f75ae54125aa85343bed6493f8a7c18b1d",
+      "compatible_sha256": "00f1a2354652f2b9683a1e1134f076f75ae54125aa85343bed6493f8a7c18b1d",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/ValuationExtension.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.ValuationExtension",
+      "before_module_system_sha256": "6ffd25bb6502dd6cc957d85c2675ea7a6ee57d81b49c0793ff386b316674cca9",
+      "sha256": "6676012f3c87c9cb2f0bfc130b2076ced93a631eb9a647fff0367e401462661a"
+    },
+    "ValuedFieldTheory.Valuation.DiscreteValuationField.ValuationTransport": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/DiscreteValuationField/ValuationTransport.lean",
+      "upstream_sha256": "b1f4e4f06559ba10fa1ebf9b232083f95d7e569377adb90d541e31a25d0ec214",
+      "compatible_sha256": "b1f4e4f06559ba10fa1ebf9b232083f95d7e569377adb90d541e31a25d0ec214",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/DiscreteValuationField/ValuationTransport.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.DiscreteValuationField.ValuationTransport",
+      "before_module_system_sha256": "275041870309fa6315df6906751d60d3d09659ea6e0225c1ee9c443894383238",
+      "sha256": "de84d1c77f084cd038f49cc8f0283a2f0ff0ed8be9441f079b4e75eef6e4c6e6"
+    },
+    "ValuedFieldTheory.Valuation.HenselLemma": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/HenselLemma.lean",
+      "upstream_sha256": "ab940567f608b6a3dff0f494d7850f473115417e26e789cdae7dd6a6b55595df",
+      "compatible_sha256": "ab940567f608b6a3dff0f494d7850f473115417e26e789cdae7dd6a6b55595df",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/HenselLemma.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.HenselLemma",
+      "before_module_system_sha256": "99c5f76793d892e2d6d4690fc9eb316070d78bb61047a595b8350b4f713df1fb",
+      "sha256": "d12b295615e4e76c49b227f9154d98d6f0f5825aa95e8cb5fd72a63fdff1fcfe"
+    },
+    "ValuedFieldTheory.Valuation.LocalRingEquiv": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/LocalRingEquiv.lean",
+      "upstream_sha256": "108cc2b8f9229e058e99b6c2a4d5b523fcd07008ce0fdbd04558f70bb48fe2cc",
+      "compatible_sha256": "108cc2b8f9229e058e99b6c2a4d5b523fcd07008ce0fdbd04558f70bb48fe2cc",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/LocalRingEquiv.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.LocalRingEquiv",
+      "before_module_system_sha256": "dca1f0304cdff994aaa5e8b5bb30db62496eb0c48c8f3612f3ec97a675d7f8d3",
+      "sha256": "92da432b5b8f35ce411fe53d220ab66c78cf4b3354ecd6971f4f286395839458"
+    },
+    "ValuedFieldTheory.Valuation.ValuedAdicComplete": {
+      "upstream_file": "Lean4/ValuedFieldTheory/Valuation/ValuedAdicComplete.lean",
+      "upstream_sha256": "80d5cfd32d09714643e601af5b3f6dbf6554113c8336f265b055887978535c17",
+      "compatible_sha256": "80d5cfd32d09714643e601af5b3f6dbf6554113c8336f265b055887978535c17",
+      "file": "UnitDistance/Upstream/Yamaguchi/ValuedFieldTheory/Valuation/ValuedAdicComplete.lean",
+      "module": "UnitDistance.Upstream.Yamaguchi.ValuedFieldTheory.Valuation.ValuedAdicComplete",
+      "before_module_system_sha256": "2214281aa195c353917220b5f0d7aa056c8ca6b12cb52d223f7815818ec9450b",
+      "sha256": "88cc0678221770d3aa9ca064672d9dbb318f302c56402166d2117f24b4f2717f"
+    }
+  }
+}

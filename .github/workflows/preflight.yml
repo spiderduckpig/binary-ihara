@@ -1,0 +1,119 @@
+name: Proof verification
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: iharaproof01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  replay:
+    name: Independent clean build and full kernel replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Make room for the toolchain and the Mathlib cache
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: false
+      - name: Install pinned elan and the project's Lean version
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 4 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum -c -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd "$GITHUB_WORKSPACE"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" --version
+      - name: Verify source identity and fetch pinned dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e .lake/build
+          git ls-files -z | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/source.sha"
+          sha256sum "$RUNNER_TEMP/source.sha"
+          lake exe cache get
+          sha256sum --quiet -c "$RUNNER_TEMP/source.sha"
+          free -h
+          df -h .
+      - name: Build Challenge and Solution with one Lean worker
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/time -f 'build elapsed_s=%e max_rss_kib=%M exit=%x' -o "$RUNNER_TEMP/build.txt" \
+            lake build +Challenge +Solution
+          cat "$RUNNER_TEMP/build.txt"
+          sha256sum --quiet -c "$RUNNER_TEMP/source.sha"
+          while IFS= read -r -d '' source; do
+            test -s ".lake/build/lib/lean/${source%.lean}.olean"
+          done < <(git ls-files -z '*.lean')
+          find .lake/build/lib/lean -type f \( -name '*.olean' -o -name '*.olean.private' -o -name '*.olean.server' \) -print0 \
+            | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/objects.sha"
+          wc -l "$RUNNER_TEMP/objects.sha"
+          sha256sum "$RUNNER_TEMP/objects.sha"
+      - name: Check the exact bound and the transitive axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean -j1 --stdin <<'LEAN' | tee "$RUNNER_TEMP/axioms.txt"
+          import Solution
+          open UnitDistance.Ihara
+          example : (((16382 / 45843 : ℚ) : ℝ) : EReal) ≤ Curve.ihara := BinaryIhara.lower_bound
+          example : ∀ m : ℕ, ∃ d g : ℕ, m ≤ d ∧ d ≤ g ∧
+              (g : ℚ) ≤ 1 + (d : ℚ) * (229215 / 16382) ∧ Curve.HasCurve g (5*d) := Eight.curves
+          #print axioms BinaryIhara.lower_bound
+          #print axioms Eight.ihara_lower
+          #print axioms Eight.curves
+          LEAN
+          test "$(grep -cF 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/axioms.txt")" -eq 3
+      - name: Replay Solution and every import in an empty kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --quiet -c "$RUNNER_TEMP/objects.sha"
+          /usr/bin/time -f 'replay elapsed_s=%e max_rss_kib=%M exit=%x' -o "$RUNNER_TEMP/replay.txt" \
+            lake env leanchecker --fresh -v Solution
+          cat "$RUNNER_TEMP/replay.txt"
+          sha256sum --quiet -c "$RUNNER_TEMP/source.sha"
+          sha256sum --quiet -c "$RUNNER_TEMP/objects.sha"
+          git diff --exit-code HEAD --
+          echo "Full replay and hash checks passed for $GITHUB_SHA"
+      - name: Record resource use
+        if: always()
+        shell: bash
+        run: |
+          for result in "$RUNNER_TEMP/build.txt" "$RUNNER_TEMP/replay.txt"; do
+            if test -f "$result"; then cat "$result" | tee -a "$GITHUB_STEP_SUMMARY"; fi
+          done
+          free -h
+          if test -r /sys/fs/cgroup/memory.peak; then
+            echo "Runner cgroup memory peak in bytes: $(cat /sys/fs/cgroup/memory.peak)"
+          fi

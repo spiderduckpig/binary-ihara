@@ -1,0 +1,523 @@
+--- a/ValuedFieldTheory/LocalField/DiscreteValuationField/Units.lean
++++ b/ValuedFieldTheory/LocalField/DiscreteValuationField/Units.lean
+@@ -681,13 +681,11 @@
+     [(U.principalUnitSubgroup m).Normal] :
+     U.principalUnitSubgroupClassInQuotient l n →*
+       U.principalUnitSubgroupClassInQuotient l m :=
+-  ((U.quotient_principalUnitSubgroup_mapOfLe hmn).restrict
+-      (U.principalUnitSubgroupClassInQuotient l n)).codRestrict
+-    (U.principalUnitSubgroupClassInQuotient l m)
++  (U.quotient_principalUnitSubgroup_mapOfLe hmn).restrict
+     (by
+-      intro q
++      intro q hq
+       exact U.quotient_principalUnitSubgroup_mapOfLe_mem_classInQuotient
+-        hlm hmn q.property)
++        hlm hmn hq)
+ 
+ /--
+ The defining evaluation formula for `principalUnitClassMapOfLe` is `((U.principalUnitClassMapOfLe
+--- a/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuedTopology.lean
++++ b/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuedTopology.lean
+@@ -35,30 +35,8 @@
+   apply IsValuativeTopology.of_zero
+   intro s
+   rw [Valued.mem_nhds_zero]
+-  constructor
+-  · rintro ⟨δ, hδ⟩
+-    refine
+-      ⟨δ.mapEquiv
+-          (ValuativeRel.ValueGroupWithZero.orderMonoidIso v).symm, ?_⟩
+-    intro z hz
+-    apply hδ
+-    exact
+-      (ValuativeRel.valuation_lt_symm_orderMonoidIso
+-        v (δ : MonoidWithZeroHom.ValueGroup₀ (.ofClass v)) z).1
+-        (by simpa using hz)
+-  · rintro ⟨γ, hγ⟩
+-    refine
+-      ⟨γ.mapEquiv
+-          (ValuativeRel.ValueGroupWithZero.orderMonoidIso v), ?_⟩
+-    intro z hz
+-    apply hγ
+-    have hz' :
+-        v.restrict z <
+-          (ValuativeRel.ValueGroupWithZero.orderMonoidIso v)
+-            (γ : ValuativeRel.ValueGroupWithZero F) := by
+-      exact hz
+-    exact
+-      (ValuativeRel.restrict_lt_orderMonoidIso
+-        v (γ : ValuativeRel.ValueGroupWithZero F) z).1 hz'
++  simpa [sub_zero] using
++    (Valuation.exists_setOfPred_restrict_le_iff
++      (v := v) (x := (0 : F)) (s := s))
+ 
+ end LocalFieldTheory
+--- a/ValuedFieldTheory/Ramification/GaloisValuation/Ramification.lean
++++ b/ValuedFieldTheory/Ramification/GaloisValuation/Ramification.lean
+@@ -401,13 +401,11 @@
+ def quotientKernelMapOfLe {l m n : ℕ} (hlm : l ≤ m) (hmn : m ≤ n) :
+     F.quotientKernelOfLe (le_trans hlm hmn) →*
+       F.quotientKernelOfLe hlm :=
+-  ((F.quotientMapOfLe hmn).restrict
+-      (F.quotientKernelOfLe (le_trans hlm hmn))).codRestrict
+-    (F.quotientKernelOfLe hlm)
++  (F.quotientMapOfLe hmn).restrict
+     (by
+-      intro q
++      intro q hq
+       exact
+-        (F.quotientMapOfLe_mem_quotientKernelOfLe_iff hlm hmn q).2 q.property)
++        (F.quotientMapOfLe_mem_quotientKernelOfLe_iff hlm hmn q).2 hq)
+ 
+ /-- States the theorem `quotientKernelMapOfLe_apply`. -/
+ @[simp] theorem quotientKernelMapOfLe_apply {l m n : ℕ}
+--- a/ValuedFieldTheory/Ramification/HilbertRamification/FixedFieldValuationRing.lean
++++ b/ValuedFieldTheory/Ramification/HilbertRamification/FixedFieldValuationRing.lean
+@@ -258,7 +258,7 @@
+     intro hB
+     exact IsDiscreteValuationRing.not_isField base.valuationSubring
+       (isField_of_isIntegral_of_isField hinj hB)
+-  exact ((IsDiscreteValuationRing.TFAE B hnotField).out 1 0).mp
++  exact ((IsDiscreteValuationRing.TFAE (R := B) hnotField).out 2 1).mp
+     (inferInstance : ValuationRing B)
+ 
+ /-- The quotient automorphism on the fixed field commutes with inclusion into
+--- a/ValuedFieldTheory/Ramification/HilbertRamification/OrbitPolynomialIdeal.lean
++++ b/ValuedFieldTheory/Ramification/HilbertRamification/OrbitPolynomialIdeal.lean
+@@ -501,9 +501,8 @@
+     (sigma : Gal(L/K)) {z : target.valuationSubring}
+     (hz : Algebra.adjoin base.valuationSubring
+       ({z} : Set target.valuationSubring) = ⊤) :
+-    Ideal.span ({cosetGeneratorDisplacementProductDVF
+-        (base := base) (target := target) huniq H sigma z} :
+-      Set target.valuationSubring) =
++    Ideal.span (Set.singleton (cosetGeneratorDisplacementProductDVF
++        (base := base) (target := target) huniq H sigma z)) =
+       Ideal.map (fixedFieldValuationSubringDVFToTarget
+         (K := K) (target := target) H)
+         (fixedFieldDisplacementIdealDVF
+@@ -512,7 +511,7 @@
+   apply le_antisymm
+   · rw [Ideal.span_le]
+     rintro d hd
+-    rw [Set.mem_singleton_iff] at hd
++    change d = _ at hd
+     subst d
+     exact cosetGeneratorDisplacementProductDVF_mem_map_fixedFieldDisplacementIdeal
+       (base := base) (target := target) huniq H sigma z
+@@ -530,9 +529,8 @@
+         (fixedFieldValuationSubringAutDVF
+           (base := base) (target := target) huniq H
+           (IsGalois.normalAutEquivQuotient H sigma) a - a) ∈
+-      Ideal.span ({cosetGeneratorDisplacementProductDVF
+-        (base := base) (target := target) huniq H sigma z} :
+-          Set target.valuationSubring)
++      Ideal.span (Set.singleton (cosetGeneratorDisplacementProductDVF
++        (base := base) (target := target) huniq H sigma z))
+     rw [map_sub, fixedFieldToTarget_quotientAut_apply_dvf]
+     apply Ideal.mem_span_singleton.mpr
+     exact cosetGeneratorDisplacementProductDVF_dvd_fixed_displacement
+--- a/ValuedFieldTheory/Ramification/HilbertRamification/RamificationDepth.lean
++++ b/ValuedFieldTheory/Ramification/HilbertRamification/RamificationDepth.lean
+@@ -190,8 +190,8 @@
+   have hb : Algebra.adjoin base.valuationSubring
+       ({b} : Set target.valuationSubring) = ⊤ := by
+     change Algebra.adjoin base.valuationSubring
+-      ({valuationSubringAutOfUniqueExtension
+-        (base := base) (target := target) huniq tau⁻¹ a} :
++      (Set.singleton (valuationSubringAutOfUniqueExtension
++        (base := base) (target := target) huniq (tau⁻¹) a) :
+         Set target.valuationSubring) = ⊤
+     let e := (valuationSubringAlgEquivOfUniqueExtension
+       (base := base) (target := target) huniq tau⁻¹).toAlgHom
+@@ -199,10 +199,11 @@
+         (Algebra.adjoin base.valuationSubring
+           ({a} : Set target.valuationSubring)).map e =
+         Algebra.adjoin base.valuationSubring
+-          ({valuationSubringAutOfUniqueExtension
+-            (base := base) (target := target) huniq tau⁻¹ a} :
++          (Set.singleton (valuationSubringAutOfUniqueExtension
++            (base := base) (target := target) huniq tau⁻¹ a) :
+             Set target.valuationSubring) := by
+       simp [e, valuationSubringAlgEquivOfUniqueExtension]
++      rfl
+     rw [← hmap, ha, Algebra.map_top]
+     change e.range = ⊤
+     apply (AlgHom.range_eq_top e).2
+--- a/ValuedFieldTheory/Ramification/HilbertRamification/RamificationNumberRestriction.lean
++++ b/ValuedFieldTheory/Ramification/HilbertRamification/RamificationNumberRestriction.lean
+@@ -145,19 +145,22 @@
+       (base := base) (target := target) huniq H
+   let g : B := Submodule.IsPrincipal.generator J
+   have hz : Algebra.adjoin base.valuationSubring
+-      ({z} : Set target.valuationSubring) = ⊤ :=
++      (Set.singleton z : Set target.valuationSubring) = ⊤ :=
+     chosenRamificationGeneratorOfUniqueExtension_adjoin_eq_top
+       (base := base) (target := target) huniq
+-  have hspanJ : Ideal.span ({g} : Set B) = J :=
++  have hspanJ : Ideal.span (Set.singleton g : Set B) = J :=
+     Submodule.IsPrincipal.span_singleton_generator J
+   have hmapJ : Ideal.map j J =
+-      Ideal.span ({j g} : Set target.valuationSubring) := by
+-    rw [← hspanJ, Ideal.map_span, Set.image_singleton]
++      Ideal.span (Set.singleton (j g) : Set target.valuationSubring) := by
++    rw [← hspanJ, Ideal.map_span]
++    congr 1
++    ext a
++    simp [Set.singleton]
+   have hideal :
+-      Ideal.span ({cosetGeneratorDisplacementProductDVF
+-          (base := base) (target := target) huniq H sigma z} :
++      Ideal.span (Set.singleton (cosetGeneratorDisplacementProductDVF
++          (base := base) (target := target) huniq H sigma z) :
+         Set target.valuationSubring) =
+-        Ideal.span ({j g} : Set target.valuationSubring) := by
++        Ideal.span (Set.singleton (j g) : Set target.valuationSubring) := by
+     rw [span_cosetGeneratorDisplacementProduct_eq_map_fixedFieldDisplacementIdeal
+       (base := base) (target := target) huniq H sigma hz]
+     exact hmapJ
+--- a/ValuedFieldTheory/Valuation/DiscreteValuationField/Extensions.lean
++++ b/ValuedFieldTheory/Valuation/DiscreteValuationField/Extensions.lean
+@@ -52,9 +52,8 @@
+ /-- The canonical residue degree of the target maximal ideal over the base
+ maximal ideal. -/
+ noncomputable def residueDegree : ℕ :=
+-  Ideal.inertiaDeg'
+-    (base.maximalIdeal : Ideal base.valuationSubring)
+-    (target.maximalIdeal : Ideal target.valuationSubring)
++  (target.maximalIdeal : Ideal target.valuationSubring).inertiaDeg
++    base.valuationSubring
+ 
+ /-- The induced map between valuation subrings. -/
+ def integerMap :
+--- a/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Defectless.lean
++++ b/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Defectless.lean
+@@ -45,13 +45,11 @@
+   have hsum :=
+     Ideal.sum_ramification_inertia_eq_finrank base.maximalIdeal target.valuationSubring
+   rw [Fintype.sum_subsingleton _ ⟨target.maximalIdeal, hq⟩] at hsum
+-  change Module.finrank K L =
+-    Ideal.ramificationIdx' base.maximalIdeal target.maximalIdeal *
+-      base.maximalIdeal.inertiaDeg' target.maximalIdeal
++  unfold IsDefectless degree ramificationIndex residueDegree
+   rw [Ideal.ramificationIdx'_eq_ramificationIdx
+-      base.maximalIdeal target.maximalIdeal base.maximalIdeal_ne_bot,
+-    Ideal.inertiaDeg'_eq_inertiaDeg base.maximalIdeal target.maximalIdeal,
+-    Algebra.IsAlgebraic.finrank_of_isFractionRing base.valuationSubring K target.valuationSubring L]
++    base.maximalIdeal target.maximalIdeal base.maximalIdeal_ne_bot]
++  rw [Algebra.IsAlgebraic.finrank_of_isFractionRing
++    base.valuationSubring K target.valuationSubring L]
+   exact hsum.symm
+ 
+ end ValuationTheory.DiscreteValuationField.ValuedExtension
+--- a/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Degree.lean
++++ b/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Degree.lean
+@@ -3,6 +3,7 @@
+ import ValuedFieldTheory.Valuation.DiscreteValuationField.HenselianValuationExtension
+ import ValuedFieldTheory.Valuation.DiscreteValuationField.FiniteExtension.Defectless
+ import Mathlib.RingTheory.RamificationInertia.Basic
++import Mathlib.NumberTheory.RamificationInertia.Inertia
+ 
+ set_option autoImplicit false
+ 
+@@ -49,7 +50,7 @@
+     {M : Type u} [Field M] (R S : ValuationSubring M) (hRS : R ≤ S)
+     (hIntegral : (R.inclusion S hRS).IsIntegral) :
+     ValuationSubring.idealOfLE R S hRS = IsLocalRing.maximalIdeal R := by
+-  exact ((IsLocalRing.local_hom_TFAE (R.inclusion S hRS)).out 0 4).mp
++  exact ((IsLocalRing.local_hom_TFAE (R.inclusion S hRS)).out 1 5).mp
+     (hIntegral.isLocalHom (by
+       intro x y hxy
+       apply Subtype.ext
+@@ -288,8 +289,10 @@
+     [Module.Finite base.valuationSubring target.valuationSubring]
+     [IsScalarTower base.valuationSubring target.valuationSubring L] :
+     Ideal.ramificationIdx' base.maximalIdeal target.maximalIdeal *
+-      base.maximalIdeal.inertiaDeg' target.maximalIdeal = Module.finrank K L := by
+-  exact (isDefectless_of_moduleFinite base.toDVF target.toDVF).symm
++      target.maximalIdeal.inertiaDeg base.valuationSubring = Module.finrank K L := by
++  simpa [ValuedExtension.ramificationIndex, ValuedExtension.residueDegree,
++    ValuedExtension.degree] using
++      (isDefectless_of_moduleFinite base.toDVF target.toDVF).symm
+ 
+ /-- If the target valuation ring is the integral closure of the base valuation
+ ring in a finite separable field extension, then the local-Dedekind
+@@ -301,7 +304,7 @@
+     [IsScalarTower base.valuationSubring target.valuationSubring L]
+     [IsIntegralClosure target.valuationSubring base.valuationSubring L] :
+     Ideal.ramificationIdx' base.maximalIdeal target.maximalIdeal *
+-      base.maximalIdeal.inertiaDeg' target.maximalIdeal = Module.finrank K L := by
++      target.maximalIdeal.inertiaDeg base.valuationSubring = Module.finrank K L := by
+   let : Module.Finite base.valuationSubring target.valuationSubring :=
+     moduleFinite_target_valuationSubring_of_isIntegralClosure
+       (K := K) (L := L) base target
+@@ -596,7 +599,7 @@
+           (integralClosureValuationSubringOfMemOrInv_le_valuationSubring_of_hasExtension
+             (L := L) base.valuation target.valuation hval))) :
+     Ideal.ramificationIdx' base.maximalIdeal target.maximalIdeal *
+-      base.maximalIdeal.inertiaDeg' target.maximalIdeal = Module.finrank K L := by
++      target.maximalIdeal.inertiaDeg base.valuationSubring = Module.finrank K L := by
+   let : IsIntegralClosure target.valuationSubring base.valuationSubring L :=
+     target_valuationSubring_isIntegralClosure_of_integralClosure_mem_or_inv_of_local_inclusion
+       (K := K) (L := L) base target hval htargetLocal
+@@ -624,7 +627,7 @@
+             (integralClosureValuationSubringOfMemOrInv
+               (L := L) base.valuation hval)) :
+     Ideal.ramificationIdx' base.maximalIdeal target.maximalIdeal *
+-      base.maximalIdeal.inertiaDeg' target.maximalIdeal = Module.finrank K L := by
++      target.maximalIdeal.inertiaDeg base.valuationSubring = Module.finrank K L := by
+   let : IsIntegralClosure target.valuationSubring base.valuationSubring L := (
+ target_valuationSubring_isIntegralClosure_of_integralClosure_mem_or_inv_of_center_eq_maximalIdeal
+     (K := K) (L := L) base target hval htargetCenter)
+@@ -651,7 +654,7 @@
+           (L := L) base.valuation target.valuation hval
+       (B.inclusion target.valuation.valuationSubring htarget_le).IsIntegral) :
+     Ideal.ramificationIdx' base.maximalIdeal target.maximalIdeal *
+-      base.maximalIdeal.inertiaDeg' target.maximalIdeal = Module.finrank K L := by
++      target.maximalIdeal.inertiaDeg base.valuationSubring = Module.finrank K L := by
+   let : IsIntegralClosure target.valuationSubring base.valuationSubring L :=
+     target_valuationSubring_isIntegralClosure_of_integralClosure_mem_or_inv_of_integral_inclusion
+       (K := K) (L := L) base target hval htargetIntegral
+@@ -681,7 +684,7 @@
+             IsLocalRing.maximalIdeal target.valuation.valuationSubring ↔
+           x ∈ IsLocalRing.maximalIdeal B) :
+     Ideal.ramificationIdx' base.maximalIdeal target.maximalIdeal *
+-      base.maximalIdeal.inertiaDeg' target.maximalIdeal = Module.finrank K L := by
++      target.maximalIdeal.inertiaDeg base.valuationSubring = Module.finrank K L := by
+   let : IsIntegralClosure target.valuationSubring base.valuationSubring L :=
+     target_valuationSubring_isIntegralClosure_of_integralClosure_mem_or_inv_of_center_mem_iff
+       (K := K) (L := L) base target hval htargetCenterMem
+@@ -698,7 +701,7 @@
+     ValuedExtension.IsDefectless base.toDVF target.toDVF := by
+   change Module.finrank K L =
+     Ideal.ramificationIdx' base.maximalIdeal target.maximalIdeal *
+-      base.maximalIdeal.inertiaDeg' target.maximalIdeal
++      target.maximalIdeal.inertiaDeg base.valuationSubring
+   exact (ideal_ramificationIdx_mul_inertiaDeg_eq_finrank_of_isIntegralClosure
+     (K := K) (L := L) base target).symm
+ 
+@@ -719,7 +722,7 @@
+       Module.finrank
+         (base.valuationSubring ⧸ base.maximalIdeal)
+         (target.valuationSubring ⧸ target.maximalIdeal) := by
+-  exact Ideal.inertiaDeg'_algebraMap base.maximalIdeal target.maximalIdeal
++  exact Ideal.inertiaDeg_eq_of_isMaximal base.maximalIdeal target.maximalIdeal
+ 
+ omit [FiniteDimensional K L] in
+ /-- The residue degree of a finite extension is strictly positive. -/
+@@ -728,8 +731,8 @@
+     0 < (ValuedExtension.residueDegree base.toDVF target.toDVF) := by
+   let : target.maximalIdeal.LiesOver base.maximalIdeal :=
+     (maximalIdeal_liesOver base target)
+-  simpa [residueDegree, residueDegree] using
+-    (Ideal.inertiaDeg'_pos base.maximalIdeal target.maximalIdeal)
++  simpa [ValuedExtension.residueDegree] using
++    (Ideal.inertiaDeg_pos target.maximalIdeal base.valuationSubring)
+ 
+ omit [FiniteDimensional K L] in
+ /-- A finite extension of valuation rings induces a finite-dimensional residue
+@@ -903,7 +906,7 @@
+     [Module.Finite base.valuationSubring target.valuationSubring]
+     [IsScalarTower base.valuationSubring target.valuationSubring L] :
+     Ideal.ramificationIdx' base.maximalIdeal target.maximalIdeal *
+-      base.maximalIdeal.inertiaDeg' target.maximalIdeal = Module.finrank K L :=
++      target.maximalIdeal.inertiaDeg base.valuationSubring = Module.finrank K L :=
+   ideal_ramificationIdx_mul_inertiaDeg_eq_finrank_of_hasExtension
+     (K := K) (L := L) base target
+ end ValuedExtension
+--- a/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Uniqueness.lean
++++ b/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteExtension/Uniqueness.lean
+@@ -1,4 +1,5 @@
+ import ValuedFieldTheory.Valuation.DiscreteValuationField.FiniteExtension.Degree
++import Mathlib.NumberTheory.RamificationInertia.Inertia
+ 
+ set_option autoImplicit false
+ /-! Provides the public declarations in the `ValuationTheory.DiscreteValuationField.FiniteExtension.Uniqueness` Lean module. -/
+@@ -1205,8 +1206,9 @@
+       base.maximalIdeal.inertiaDeg' target.maximalIdeal = Module.finrank K L := by
+   let : IsIntegralClosure target.valuationSubring base.valuationSubring L :=
+     (target_valuationSubring_isIntegralClosure_of_finite_separable base target)
+-  exact ideal_ramificationIdx_mul_inertiaDeg_eq_finrank_of_isIntegralClosure
+-    (K := K) (L := L) base target
++  simpa only [Ideal.inertiaDeg'_eq_inertiaDeg] using
++    (ideal_ramificationIdx_mul_inertiaDeg_eq_finrank_of_isIntegralClosure
++      (K := K) (L := L) base target)
+ 
+ /-- The canonical ramification index times residue degree is the field degree for a
+ finite separable extension, with no separate integral-closure certificate. -/
+@@ -1227,8 +1229,10 @@
+     ValuedExtension.IsDefectless base.toDVF target.toDVF := by
+   change Module.finrank K L =
+     Ideal.ramificationIdx' base.maximalIdeal target.maximalIdeal *
+-      base.maximalIdeal.inertiaDeg' target.maximalIdeal
+-  exact ((ideal_ramificationIdx_mul_inertiaDeg_eq_finrank_of_finite_separable base target)).symm
++      target.maximalIdeal.inertiaDeg base.valuationSubring
++  simpa only [Ideal.inertiaDeg'_eq_inertiaDeg] using
++    (ideal_ramificationIdx_mul_inertiaDeg_eq_finrank_of_finite_separable
++      base target).symm
+ 
+ /-- In a finite separable extension, Chevalley's extension valuation can be
+ chosen so that its valuation subring is the target valuation ring. -/
+--- a/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteIntegralClosure.lean
++++ b/ValuedFieldTheory/Valuation/DiscreteValuationField/FiniteIntegralClosure.lean
+@@ -222,13 +222,19 @@
+           base.maximalIdeal :=
+       IsLocalRing.eq_maximalIdeal
+         (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal
+-          (R := base.valuationSubring) (S := B) M.asIdeal)
++          (algebraMap base.valuationSubring B)
++          ((algebraMap_isIntegral_iff).mpr
++            (show Algebra.IsIntegral base.valuationSubring B from inferInstance))
++          M.asIdeal)
+     have hNcomap :
+         (N.asIdeal.comap (algebraMap base.valuationSubring B)) =
+           base.maximalIdeal :=
+       IsLocalRing.eq_maximalIdeal
+         (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal
+-          (R := base.valuationSubring) (S := B) N.asIdeal)
++          (algebraMap base.valuationSubring B)
++          ((algebraMap_isIntegral_iff).mpr
++            (show Algebra.IsIntegral base.valuationSubring B from inferInstance))
++          N.asIdeal)
+     have hMmem :
+         M.asIdeal ∈ Ideal.primesOver base.maximalIdeal B :=
+       ⟨M.isMaximal.isPrime, ⟨hMcomap.symm⟩⟩
+@@ -278,7 +284,7 @@
+       (CanonicalIntegralClosure.algebraMap_injective (K := K) (L := L) base)
+   exact
+     ((IsLocalRing.local_hom_TFAE
+-      (algebraMap base.valuationSubring B)).out 0 2).mp hlocal
++      (algebraMap base.valuationSubring B)).out 1 3).mp hlocal
+ 
+ /- In the actual integral closure, the ideal generated by the base maximal
+ ideal is nonzero. -/
+@@ -340,7 +346,7 @@
+       (K := K) (L := L) base
+   exact
+     ((IsDiscreteValuationRing.TFAE
+-      (integralClosure base.valuationSubring L) hnot).out 2 0).mp
++      (integralClosure base.valuationSubring L) hnot).out 3 1).mp
+       (show IsDedekindDomain (integralClosure base.valuationSubring L) from
+         inferInstance)
+ 
+@@ -694,7 +700,7 @@
+     exact integralClosure.isNoetherianRing (A := base.valuationSubring) (K := K) L
+   exact
+     ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain
+-      (integralClosure base.valuationSubring L)).out 2 1).mp
++      (integralClosure base.valuationSubring L)).out 3 2).mp
+       (show IsDedekindDomain (integralClosure base.valuationSubring L) from
+         inferInstance)
+ 
+--- a/ValuedFieldTheory/Valuation/DiscreteValuationField/IntegralClosure.lean
++++ b/ValuedFieldTheory/Valuation/DiscreteValuationField/IntegralClosure.lean
+@@ -1118,16 +1118,18 @@
+           base.maximalIdeal :=
+       IsLocalRing.eq_maximalIdeal
+         (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal
+-          (R := base.toDVF.valuationSubring)
+-          (S := (integralClosureIntegers base target)) M.asIdeal)
++          (algebraMap base.toDVF.valuationSubring (integralClosureIntegers base target))
++          (algebraMap_isIntegral_iff.mpr (integralClosure_isIntegral base target))
++          M.asIdeal)
+     have hNcomap :
+         (N.asIdeal.comap
+             (algebraMap base.toDVF.valuationSubring (integralClosureIntegers base target))) =
+           base.maximalIdeal :=
+       IsLocalRing.eq_maximalIdeal
+         (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal
+-          (R := base.toDVF.valuationSubring)
+-          (S := (integralClosureIntegers base target)) N.asIdeal)
++          (algebraMap base.toDVF.valuationSubring (integralClosureIntegers base target))
++          (algebraMap_isIntegral_iff.mpr (integralClosure_isIntegral base target))
++          N.asIdeal)
+     have hMmem :
+         M.asIdeal ∈ Ideal.primesOver base.maximalIdeal
+           (integralClosureIntegers base target) :=
+@@ -1198,7 +1200,7 @@
+     (integralClosure_isDedekindDomain base target)
+   exact
+     ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain
+-      (integralClosureIntegers base target)).out 2 1).mp
++      (integralClosureIntegers base target)).out 3 2).mp
+       (show IsDedekindDomain (integralClosureIntegers base target) from inferInstance)
+ 
+ omit [base.valuation.HasExtension target.valuation] in
+@@ -1672,16 +1674,18 @@
+           base.maximalIdeal :=
+       IsLocalRing.eq_maximalIdeal
+         (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal
+-          (R := base.toDVF.valuationSubring)
+-          (S := (integralClosureIntegers base target)) M.asIdeal)
++          (algebraMap base.toDVF.valuationSubring (integralClosureIntegers base target))
++          (algebraMap_isIntegral_iff.mpr (integralClosure_isIntegral base target))
++          M.asIdeal)
+     have hNcomap :
+         (N.asIdeal.comap
+             (algebraMap base.toDVF.valuationSubring (integralClosureIntegers base target))) =
+           base.maximalIdeal :=
+       IsLocalRing.eq_maximalIdeal
+         (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal
+-          (R := base.toDVF.valuationSubring)
+-          (S := (integralClosureIntegers base target)) N.asIdeal)
++          (algebraMap base.toDVF.valuationSubring (integralClosureIntegers base target))
++          (algebraMap_isIntegral_iff.mpr (integralClosure_isIntegral base target))
++          N.asIdeal)
+     have hMmem :
+         M.asIdeal ∈ Ideal.primesOver base.maximalIdeal
+           (integralClosureIntegers base target) :=
+@@ -1747,7 +1751,7 @@
+     (integralClosure_isDedekindDomain base target)
+   exact
+     ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain
+-      (integralClosureIntegers base target)).out 2 1).mp
++      (integralClosureIntegers base target)).out 3 2).mp
+       (show IsDedekindDomain (integralClosureIntegers base target) from inferInstance)
+ 
+ omit [base.toDVF.valuation.HasExtension target.toDVF.valuation] in
+--- a/ValuedFieldTheory/Valuation/DiscreteValuationField/ResidueField.lean
++++ b/ValuedFieldTheory/Valuation/DiscreteValuationField/ResidueField.lean
+@@ -69,7 +69,7 @@
+ maximal ideal. -/
+ theorem comap_maximalIdeal_eq :
+     (IsLocalRing.maximalIdeal S).comap f = IsLocalRing.maximalIdeal R :=
+-  (((IsLocalRing.local_hom_TFAE f).out 0 4 rfl rfl).mp inferInstance)
++  IsLocalRing.maximalIdeal_comap f
+ 
+ /-- A local homomorphism induces an injective map on residue fields. -/
+ theorem map_injective :
+--- a/ValuedFieldTheory/Valuation/DiscreteValuationField/ValuationTransport.lean
++++ b/ValuedFieldTheory/Valuation/DiscreteValuationField/ValuationTransport.lean
+@@ -85,7 +85,10 @@
+     rcases _root_.Valuation.IsRankOneDiscrete.exists_generator_lt_one v with
+       ⟨γ, hγ, hlt⟩
+     refine ⟨γ, ?_, hlt⟩
+-    simpa [valueGroup_comap_ringEquiv (v := v) e] using hγ
++    change Subgroup.zpowers γ =
++      MonoidWithZeroHom.valueGroup (.ofClass (v.comap (e : L →+* K)))
++    rw [valueGroup_comap_ringEquiv (v := v) e]
++    exact hγ
+ 
+ /-- The valuation ring of a comapped valuation is the source valuation ring,
+ transported through the field equivalence. -/
+--- a/ValuedFieldTheory/Valuation/LocalRingEquiv.lean
++++ b/ValuedFieldTheory/Valuation/LocalRingEquiv.lean
+@@ -1,5 +1,6 @@
+ import Mathlib.NumberTheory.RamificationInertia.Ramification
+ import Mathlib.RingTheory.LocalRing.Basic
++import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
+ 
+ set_option autoImplicit false
+ 
+--- a/ValuedFieldTheory/Valuation/ValuedAdicComplete.lean
++++ b/ValuedFieldTheory/Valuation/ValuedAdicComplete.lean
+@@ -90,7 +90,7 @@
+       ⟨gamma, _hgamma, hgamma_t⟩
+     let gamma' : Gammaˣ :=
+       Units.map
+-        (MonoidWithZeroHom.ValueGroup₀.embedding (f := (.ofClass val)))
++        (MonoidWithZeroHom.ValueGroup₀.embedding (f := (.ofClass val))).toMonoidHom
+         gamma
+     rcases exists_pow_lt
+         (Valuation.IsRankOneDiscrete.generator_lt_one val)

@@ -1,0 +1,89 @@
+version: v0.4
+project:
+  name: A lower bound of 16382/45843 for the binary Ihara constant
+  description: >-
+    For curves over the field with two elements, the limit superior of the
+    maximum number of rational points divided by the genus is at least
+    16382/45843. The theorem uses a function-field definition with full
+    constant field, two normalized affine charts and genus given by the
+    dimension of their Čech quotient. An elliptic base with five split
+    rational points and one allowed place of ramification of degree seven
+    gives witnesses of unbounded genus. The bound is unconditional and
+    does not determine the exact limit superior.
+  authors: [spiderduckpig]
+  responsible_maintainers: [spiderduckpig]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT, math.AG]
+  msc2020: [11R58, 14G15, 14H25]
+sources:
+  - title: A binary Ihara bound from one wild place on an elliptic curve
+    authors: [spiderduckpig]
+    type: original-proof
+    relationship: other
+    note: >-
+      This repository presents the bound 16382/45843 using the two-letter
+      estimate at the terminal position. The supporting calculations were
+      developed alongside the proof. No claim of priority is made.
+  - title: Optimization Constants in Mathematics, problem 33a
+    id: https://github.com/teorth/optimizationproblems/blob/94959b2d7d760d90b6c191120364413267e689b4/constants/33a.md
+    type: other
+    relationship: background
+    note: The problem and comparison table specify the conventional curve formulation.
+  - title: On lower bounds for the Ihara constants A(2) and A(3)
+    authors: [Iwan Duursma, Kit-Ho Mak]
+    id: https://arxiv.org/abs/1102.4127
+    type: paper
+    relationship: background
+    note: Earlier binary lower bound using class field towers.
+  - title: Zassenhaus Filtrations and Golod–Shafarevich Methods for Ihara Constants
+    authors: [Liming Ma, Chaoping Xing, Zugan Xing]
+    id: https://arxiv.org/abs/2610.33649v2
+    type: paper
+    relationship: background
+    note: >-
+      Their filtration criterion gives a binary lower bound of 0.317779...
+      The proof here derives its own criterion from dimensions in finite
+      group algebras and works on a different base.
+  - title: An improved lower bound for the Ihara constant over F₂
+    authors: [Kairui Feng]
+    id: https://github.com/kelvinfkr/tao-33a-certificate-20261208/tree/9b9eb1d7006c5365b257ee3b6842dd5513111a64
+    type: other
+    relationship: background
+    note: The certificate reports the comparison value 1572864/4949243.
+  - title: Ihara constant lower bound via a genus-330 base field
+    authors: [Rahim Iqbal]
+    id: https://github.com/abdulrahimiqbal/verified-world-records/tree/00d4e4acac99c86358b61959a5b7b0019b10a453/examples/ihara_33a
+    type: other
+    relationship: background
+    note: The comparison value 49152/154187 uses a different construction.
+related_formalizations:
+  - id: https://github.com/spiderduckpig/planar-unit-distances-1048048/tree/8c5d817589d5ce0c64b8577347da6f4b0590650c
+    relationship: builds-on
+    note: >-
+      The proof reuses the local Taylor, filtered algebra and ramification
+      development. The function-field construction, binary curve definition,
+      genus comparison and degree-eight rank calculation are supplied here.
+  - id: https://github.com/enaslund/unit-distance-bound-0.0427/tree/b43f0c5bfd7a3276597c6a47ad99b9e5b8d3d21f
+    relationship: builds-on
+    note: >-
+      Eric Naslund's project supplies augmentation lemmas and the module-system
+      port of the valuation library. The NOTICE records the selected sources.
+  - id: https://github.com/n-yamaguchi-0729/SawinTotallyRealTowers/tree/3a455e1aa9140dbbe7b7d68f508392a69c86d0f4
+    relationship: builds-on
+    note: The proof uses the port of Naganori Yamaguchi's local field and ramification theory.
+  - id: https://github.com/abdulrahimiqbal/verified-world-records/blob/00d4e4acac99c86358b61959a5b7b0019b10a453/examples/ihara_33a/C33aIhara.lean
+    relationship: independent
+    note: >-
+      This earlier numerical certificate supplies no code or assumptions to
+      the proof of the limit superior here.
+automation:
+  methods:
+    - method: agent
+      tool_setup: This was a human-AI collaboration.
+review:
+  status: machine-checked
+  notes: >-
+    The underlying Lean theorem passed statement and axiom checks and
+    a kernel replay of its project modules. No independent human review
+    is claimed. The README explains the interpretation of the definitions.
